@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>LPG حساب کتاب</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Nastaliq Urdu","Noto Sans Arabic",sans-serif;color:#17221b;background:#f4f7f4}
+*{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:3}
+h1{font-size:23px;margin:0 0 4px}header p{margin:0;font-size:13px;opacity:.9}
+main{max-width:900px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}
+button,.tab{border:0;border-radius:10px;padding:11px 14px;font:inherit;cursor:pointer}
+.tab{background:#e2eae3;color:#1c3826;white-space:nowrap}.tab.active,button.primary{background:#166534;color:#fff}
+.card{background:#fff;border:1px solid #dce6dd;border-radius:14px;padding:14px;margin-bottom:13px;box-shadow:0 2px 8px #1231}
+h2{font-size:18px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:14px;margin-bottom:4px;color:#34483a}
+input,select{width:100%;padding:11px;border:1px solid #cbd8cd;border-radius:9px;font:inherit;background:white}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.secondary{background:#e8efe9;color:#183b25}.danger{background:#fee2e2;color:#991b1b}
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{background:#f0f6f1;border-radius:10px;padding:10px}.metric small{display:block;color:#55705b}.metric b{font-size:18px;direction:ltr;display:block;text-align:right}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px;font-size:13px}th,td{padding:9px 7px;border-bottom:1px solid #e1e9e2;text-align:right;white-space:nowrap}th{background:#edf4ee}
+.muted{color:#64756a;font-size:13px}.hidden{display:none!important}.customerrow{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #e5ece6;gap:8px}
+.customerrow:last-child{border:0}.customerrow button{padding:7px 10px}.pill{font-size:12px;background:#e9f4eb;border-radius:20px;padding:4px 8px}
+footer{text-align:center;color:#6c7b70;font-size:12px;padding:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr}main{padding:10px}.card{padding:12px}}
+</style>
+</head>
+<body>
+<header><h1> LPG حساب کتاب</h1><p>گاہکوں کے کھاتے • رقم اور MT کا الگ حساب • آف لائن</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="customers">گاہک</button>
+<button class="tab" data-tab="entry">نیا اندراج</button>
+<button class="tab" data-tab="ledger">رقم لیجر</button>
+<button class="tab" data-tab="mt">MT لیجر</button>
+</div>
+
+<section id="customers">
+<div class="card">
+<h2>نیا گاہک شامل کریں</h2>
+<div class="grid"><div><label>گاہک / دکان کا نام</label><input id="customerName" placeholder="مثلاً عزیز کارگیس"></div>
+<div><label>ابتدائی بقایا رقم</label><input id="openingMoney" type="number" min="0" value="0"></div>
+<div><label>ابتدائی بقایا MT</label><input id="openingMt" type="number" min="0" value="0"></div></div>
+<div class="actions"><button class="primary" id="addCustomer">گاہک محفوظ کریں</button></div>
+</div>
+<div class="card"><h2>گاہکوں کی فہرست</h2><div id="customerList" class="muted">ابھی کوئی گاہک شامل نہیں۔</div></div>
+</section>
+
+<section id="entry" class="hidden">
+<div class="card">
+<h2>روزانہ کا نیا اندراج</h2>
+<div class="grid">
+<div><label>گاہک منتخب کریں</label><select id="entryCustomer"></select></div>
+<div><label>تاریخ</label><input id="entryDate" type="date"></div>
+<div><label>لوڈ (تعداد)</label><input id="loads" type="number" min="0" step="1" value="1"></div>
+<div><label>فی لوڈ ریٹ</label><input id="rate" type="number" min="0" step="0.01" placeholder="18000"></div>
+<div><label>وصول رقم</label><input id="received" type="number" min="0" step="0.01" value="0"></div>
+<div><label>وصول MT</label><input id="receivedMt" type="number" min="0" step="1" value="0"></div>
+</div>
+<p class="muted">نئی رقم = لوڈ × ریٹ۔ سابقہ بقایا خود پچھلے اندراج سے آئے گا۔</p>
+<div class="summary">
+<div class="metric"><small>نئی رقم</small><b id="previewNew">0</b></div>
+<div class="metric"><small>سابقہ بقایا</small><b id="previewPrev">0</b></div>
+<div class="metric"><small>ٹوٹل رقم</small><b id="previewTotal">0</b></div>
+<div class="metric"><small>بقایا رقم</small><b id="previewBalance">0</b></div>
+<div class="metric"><small>ٹوٹل MT</small><b id="previewTotalMt">0</b></div>
+<div class="metric"><small>بقایا MT</small><b id="previewBalanceMt">0</b></div>
+</div>
+<div class="actions"><button class="primary" id="saveEntry">اندراج محفوظ کریں</button></div>
+</div>
+</section>
+
+<section id="ledger" class="hidden">
+<div class="card"><h2>رقم کا لیجر</h2><label>گاہک منتخب کریں</label><select id="moneyFilter"></select>
+<div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>لوڈ</th><th>ریٹ</th><th>نئی رقم</th><th>سابقہ رقم</th><th>ٹوٹل رقم</th><th>وصول رقم</th><th>بقایا رقم</th></tr></thead><tbody id="moneyRows"></tbody></table></div>
+<div class="actions"><button class="secondary" id="printMoney">پرنٹ / PDF</button><button class="secondary" id="exportData">بیک اپ JSON</button></div></div>
+</section>
+
+<section id="mt" class="hidden">
+<div class="card"><h2>MT کا لیجر</h2><label>گاہک منتخب کریں</label><select id="mtFilter"></select>
+<div class="tablewrap"><table><thead><tr><th>تاریخ</th><th>سابقہ MT</th><th>لوڈ MT</th><th>ٹوٹل MT</th><th>وصول MT</th><th>بقایا MT</th></tr></thead><tbody id="mtRows"></tbody></table></div>
+</div>
+</section>
+<footer>آپ کا ڈیٹا اسی موبائل کے براؤزر میں محفوظ رہتا ہے۔ باقاعدگی سے بیک اپ بنائیں۔</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const key='lpg-ledger-v1';
+let db=JSON.parse(localStorage.getItem(key)||'{"customers":[],"entries":[]}');
+const today=new Date(); $('entryDate').value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+function save(){localStorage.setItem(key,JSON.stringify(db));render();}
+function customer(id){return db.customers.find(c=>c.id===id)}
+function lastTotals(id){let es=db.entries.filter(e=>e.customerId===id).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);if(!es.length){let c=customer(id);return {money:Number(c?.openingMoney||0),mt:Number(c?.openingMt||0)};}let e=es[es.length-1];return {money:e.balance,mt:e.balanceMt};}
+function options(select,selected){select.innerHTML=db.customers.map(c=>`<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');if(selected&&customer(selected))select.value=selected;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+$('customerList').innerHTML=db.customers.length?db.customers.map(c=>{let t=lastTotals(c.id);return `<div class="customerrow"><div><b>${escapeHtml(c.name)}</b><div class="muted">بقایا: ${money(t.money)} روپے • ${money(t.mt)} MT</div></div><button class="secondary" onclick="selectCustomer('${c.id}')">کھاتہ کھولیں</button></div>`}).join(''):'ابھی کوئی گاہک شامل نہیں۔';
+['entryCustomer','moneyFilter','mtFilter'].forEach(id=>{let old=$(id).value;options($(id),old||db.customers[0]?.id)});
+drawTables();preview();
+}
+window.selectCustomer=id=>{['entryCustomer','moneyFilter','mtFilter'].forEach(x=>$(x).value=id);showTab('ledger');drawTables();};
+function showTab(tab){document.querySelectorAll('section').forEach(s=>s.classList.toggle('hidden',s.id!==tab));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+$('addCustomer').onclick=()=>{let name=$('customerName').value.trim();if(!name)return alert('گاہک کا نام لکھیں');db.customers.push({id:crypto.randomUUID(),name,openingMoney:Number($('openingMoney').value||0),openingMt:Number($('openingMt').value||0)});$('customerName').value='';save();};
+function preview(){let id=$('entryCustomer').value,c=customer(id),p=lastTotals(id),loads=Number($('loads').value||0),rate=Number($('rate').value||0),rec=Number($('received').value||0),rmt=Number($('receivedMt').value||0),nw=loads*rate,total=p.money+nw,mt=p.mt+loads;
+$('previewNew').textContent=money(nw);$('previewPrev').textContent=money(p.money);$('previewTotal').textContent=money(total);$('previewBalance').textContent=money(total-rec);$('previewTotalMt').textContent=money(mt);$('previewBalanceMt').textContent=money(mt-rmt);}
+['entryCustomer','loads','rate','received','receivedMt'].forEach(id=>$(id).addEventListener('input',preview));
+$('saveEntry').onclick=()=>{let id=$('entryCustomer').value;if(!id)return alert('پہلے گاہک شامل کریں');let date=$('entryDate').value;if(!date)return alert('تاریخ منتخب کریں');let loads=Number($('loads').value||0),rate=Number($('rate').value||0),received=Number($('received').value||0),receivedMt=Number($('receivedMt').value||0);if(loads<0||rate<0||received<0||receivedMt<0)return alert('منفی عدد درج نہیں ہو سکتا');let p=lastTotals(id),nw=loads*rate,total=p.money+nw,mt=p.mt+loads;if(received>total||receivedMt>mt)return alert('وصولی ٹوٹل سے زیادہ نہیں ہو سکتی');db.entries.push({id:crypto.randomUUID(),customerId:id,date,loads,rate,newMoney:nw,previous:p.money,total,received,balance:total-received,previousMt:p.mt,totalMt:mt,receivedMt,balanceMt:mt-receivedMt,created:Date.now()});save();alert('اندراج محفوظ ہوگیا');showTab('ledger');$('moneyFilter').value=id;$('mtFilter').value=id;drawTables();};
+function drawTables(){let mid=$('moneyFilter').value,tid=$('mtFilter').value;let rows=db.entries.filter(e=>e.customerId===mid).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);$('moneyRows').innerHTML=rows.map(e=>`<tr><td>${e.date}</td><td>${e.loads}</td><td>${money(e.rate)}</td><td>${money(e.newMoney)}</td><td>${money(e.previous)}</td><td>${money(e.total)}</td><td>${money(e.received)}</td><td><b>${money(e.balance)}</b></td></tr>`).join('')||'<tr><td colspan="8">کوئی اندراج موجود نہیں۔</td></tr>';
+let m=db.entries.filter(e=>e.customerId===tid).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);$('mtRows').innerHTML=m.map(e=>`<tr><td>${e.date}</td><td>${e.previousMt}</td><td>${e.loads}</td><td>${e.totalMt}</td><td>${e.receivedMt}</td><td><b>${e.balanceMt}</b></td></tr>`).join('')||'<tr><td colspan="6">کوئی اندراج موجود نہیں۔</td></tr>';}
+['moneyFilter','mtFilter'].forEach(id=>$(id).onchange=drawTables);
+$('printMoney').onclick=()=>window.print();
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='LPG-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js');
+</script>
+</body></html>
