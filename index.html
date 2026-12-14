@@ -1,266 +1,510 @@
-ا
+
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14532d">
 <title>LPG حساب کتاب</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f4f1;color:#17251c;font-family:Arial,sans-serif}
-header{background:#14532d;color:white;padding:15px;text-align:center}
-header h2{margin:0 0 5px;font-size:21px}
-main{max-width:750px;margin:auto;padding:10px}
-.card{background:white;padding:12px;margin-bottom:12px;border-radius:12px;box-shadow:0 2px 7px #0001}
-h3{font-size:17px;margin:4px 0 12px;color:#14532d}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-label{font-size:13px;display:block;margin-bottom:4px}
-input{width:100%;padding:10px;border:1px solid #ccd6ce;border-radius:8px;font-size:15px;background:#fff}
-button{border:0;border-radius:8px;padding:10px 13px;font-size:14px;cursor:pointer;background:#14532d;color:white}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+body{
+ margin:0;background:#f0f4f1;color:#17251c;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#14532d;color:white;padding:17px;text-align:center
+}
+header h2{margin:0 0 6px;font-size:22px}
+main{max-width:850px;margin:auto;padding:10px}
+.card{
+ background:white;border-radius:12px;padding:14px;
+ margin-bottom:12px;box-shadow:0 2px 7px #00000010
+}
+h3{margin:0 0 13px;color:#14532d;font-size:18px}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px
+}
+label{display:block;margin-bottom:5px;font-size:14px}
+input{
+ width:100%;padding:11px;border:1px solid #ccd6ce;
+ border-radius:8px;font-size:16px;background:white
+}
+button{
+ border:0;border-radius:8px;padding:11px 13px;
+ font-size:14px;cursor:pointer;background:#14532d;color:white
+}
+button:active{opacity:.8}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
 .secondary{background:#64748b}
 .danger{background:#b91c1c}
-.tabs{display:flex;gap:7px;margin-bottom:10px}
+.tabs{display:flex;gap:7px;margin:12px 0}
 .tabs button{flex:1}
 .tabs .active{background:#166534}
-.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
-.metric{background:#eef6ef;padding:10px;border-radius:8px}
-.metric small{display:block;color:#64748b}
-.metric b{font-size:17px}
+.summary{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:8px
+}
+.metric{background:#eef6ef;padding:11px;border-radius:9px}
+.metric small{display:block;color:#64748b;margin-bottom:5px}
+.metric b{font-size:18px;overflow-wrap:anywhere}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
-th,td{border:1px solid #dce5de;padding:8px;text-align:center}
-th{background:#e8f2e9}
-.smallbtn{padding:6px 8px;font-size:12px;margin:2px}
+table{
+ border-collapse:collapse;width:100%;font-size:13px;
+ white-space:nowrap
+}
+th,td{
+ border:1px solid #dce5de;padding:9px;text-align:center
+}
+th{background:#e8f2e9;color:#14532d}
+.smallbtn{padding:7px 9px;font-size:12px;margin:2px}
 .hidden{display:none}
 .note{font-size:12px;color:#64748b}
-@media(max-width:380px){main{padding:6px}.card{padding:9px}.grid{gap:6px}input{padding:9px}}
+.empty{text-align:center;padding:20px;color:#64748b}
+@media(max-width:380px){
+ main{padding:6px}
+ .card{padding:10px}
+ .grid{gap:7px}
+ input{padding:9px}
+}
 </style>
 </head>
+
 <body>
 <header>
 <h2>ایل پی جی حساب کتاب</h2>
 <div>کسٹمر، رقم اور MT کا مکمل حساب</div>
 </header>
+
 <main>
 
 <div class="card">
 <h3>نیا حساب درج کریں</h3>
+
 <div class="grid">
-<div><label>کسٹمر / دکان کا نام</label><input id="customer" placeholder="نام لکھیں"></div>
-<div><label>تاریخ</label><input id="date" type="date"></div>
-<div><label>لوڈ</label><input id="load" type="number" min="0" step="any" placeholder="لوڈ"></div>
-<div><label>ریٹ</label><input id="rate" type="number" min="0" step="any" placeholder="ریٹ"></div>
-<div><label>وصول رقم</label><input id="received" type="number" min="0" step="any" value="0"></div>
-<div><label>MT لوڈ</label><input id="mtload" type="number" min="0" step="any" value="0"></div>
-<div><label>MT وصول</label><input id="mtreceived" type="number" min="0" step="any" value="0"></div>
+<div>
+<label>کسٹمر / دکان کا نام</label>
+<input id="customer" placeholder="نام لکھیں">
 </div>
+
+<div>
+<label>تاریخ</label>
+<input id="date" type="date">
+</div>
+
+<div>
+<label>لوڈ</label>
+<input id="load" type="number" min="0" step="any" placeholder="لوڈ">
+</div>
+
+<div>
+<label>ریٹ</label>
+<input id="rate" type="number" min="0" step="any" placeholder="ریٹ">
+</div>
+
+<div>
+<label>وصول رقم</label>
+<input id="received" type="number" min="0" step="any" value="0">
+</div>
+
+<div>
+<label>MT لوڈ</label>
+<input id="mtload" type="number" min="0" step="any" value="0">
+</div>
+
+<div>
+<label>MT وصول</label>
+<input id="mtreceived" type="number" min="0" step="any" value="0">
+</div>
+</div>
+
 <div class="actions">
 <button onclick="saveEntry()">حساب محفوظ کریں</button>
 <button class="secondary" onclick="clearForm()">نیا حساب</button>
 </div>
+
 <p class="note" id="editnote"></p>
 </div>
 
 <div class="card">
 <h3>حساب کی تفصیل</h3>
 <div class="summary">
-<div class="metric"><small>نئی رقم</small><b id="newamount">0</b></div>
-<div class="metric"><small>سابقہ رقم</small><b id="previous">0</b></div>
-<div class="metric"><small>ٹوٹل رقم</small><b id="total">0</b></div>
-<div class="metric"><small>بقایا رقم</small><b id="balance">0</b></div>
+<div class="metric">
+<small>نئی رقم</small>
+<b id="newamount">0</b>
+</div>
+<div class="metric">
+<small>سابقہ رقم</small>
+<b id="previous">0</b>
+</div>
+<div class="metric">
+<small>ٹوٹل رقم</small>
+<b id="total">0</b>
+</div>
+<div class="metric">
+<small>بقایا رقم</small>
+<b id="balance">0</b>
+</div>
 </div>
 </div>
 
 <div class="card">
 <h3>کسٹمر کا ریکارڈ</h3>
+
 <label>کسٹمر کا نام تلاش کریں</label>
-<input id="search" placeholder="دکان کا نام لکھیں" oninput="showRecords()">
+<input id="search" placeholder="دکان کا نام لکھیں"
+oninput="showRecords()">
+
 <div class="tabs">
-<button id="moneytab" class="active" onclick="showTab('money')">رقم کا حساب</button>
-<button id="mttab" onclick="showTab('mt')">MT کا حساب</button>
+<button id="moneytab" class="active"
+onclick="showTab('money')">رقم کا حساب</button>
+<button id="mttab"
+onclick="showTab('mt')">MT کا حساب</button>
 </div>
+
 <div id="moneyview" class="tablewrap">
 <table>
-<thead><tr>
-<th>تاریخ</th><th>لوڈ</th><th>ریٹ</th>
-<th>نئی رقم</th><th>سابقہ رقم</th>
-<th>ٹوٹل</th><th>وصول</th><th>بقایا</th><th>عمل</th>
-</tr></thead>
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>لوڈ</th>
+<th>ریٹ</th>
+<th>نئی رقم</th>
+<th>سابقہ رقم</th>
+<th>ٹوٹل</th>
+<th>وصول</th>
+<th>بقایا</th>
+<th>عمل</th>
+</tr>
+</thead>
 <tbody id="moneyrows"></tbody>
 </table>
 </div>
+
 <div id="mtview" class="hidden">
 <div class="summary">
-<div class="metric"><small>کل MT لوڈ</small><b id="mtTotal">0</b></div>
-<div class="metric"><small>کل MT وصول</small><b id="mtGot">0</b></div>
-<div class="metric"><small>MT بقایا</small><b id="mtDue">0</b></div>
+<div class="metric">
+<small>کل MT لوڈ</small>
+<b id="mtTotal">0</b>
 </div>
-<div class="tablewrap">
+<div class="metric">
+<small>کل MT وصول</small>
+<b id="mtGot">0</b>
+</div>
+<div class="metric">
+<small>MT بقایا</small>
+<b id="mtDue">0</b>
+</div>
+</div>
+
+<div class="tablewrap" style="margin-top:12px">
 <table>
-<thead><tr><th>تاریخ</th><th>لوڈ MT</th><th>وصول MT</th><th>بقایا MT</th></tr></thead>
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>لوڈ MT</th>
+<th>وصول MT</th>
+<th>بقایا MT</th>
+</tr>
+</thead>
 <tbody id="mtrows"></tbody>
 </table>
 </div>
 </div>
 </div>
-<p class="note" style="text-align:center">LPG حساب کتاب — آپ کا ریکارڈ اسی موبائل میں محفوظ ہوگا۔</p>
+
+<p class="note" style="text-align:center">
+LPG حساب کتاب — آپ کا ریکارڈ اسی موبائل میں محفوظ ہوگا۔
+</p>
+
 </main>
 
 <script>
-let records=JSON.parse(localStorage.getItem("lpg_records")||"[]");
+let records=[];
+
+try{
+ records=JSON.parse(localStorage.getItem("lpg_records")||"[]");
+ if(!Array.isArray(records)) records=[];
+}catch(e){
+ records=[];
+}
+
 let editing=null;
+
 const el=id=>document.getElementById(id);
 const num=id=>Number(el(id).value)||0;
-const fmt=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+
+const fmt=n=>Number(n||0).toLocaleString("en-US",{
+ maximumFractionDigits:2
+});
+
+function today(){
+ const d=new Date();
+ const y=d.getFullYear();
+ const m=String(d.getMonth()+1).padStart(2,"0");
+ const day=String(d.getDate()).padStart(2,"0");
+ return `${y}-${m}-${day}`;
+}
 
 function save(){
-localStorage.setItem("lpg_records",JSON.stringify(records));
+ localStorage.setItem("lpg_records",JSON.stringify(records));
 }
 
 function customerRecords(name){
-return records.filter(r=>r.customer===name)
-.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
+ return records.filter(r=>r.customer===name)
+ .sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
 }
 
 function recalculate(name){
-let prev=0,mtprev=0;
-customerRecords(name).forEach(r=>{
-r.previous=prev;
-r.total=prev+r.newamount;
-r.balance=r.total-r.received;
-prev=r.balance;
-r.mtDue=mtprev+r.mtload-r.mtreceived;
-mtprev=r.mtDue;
-});
+ let prev=0;
+ let mtprev=0;
+
+ customerRecords(name).forEach(r=>{
+  r.previous=prev;
+  r.total=prev+Number(r.newamount||0);
+  r.balance=r.total-Number(r.received||0);
+
+  mtprev=mtprev+Number(r.mtload||0)-Number(r.mtreceived||0);
+  r.mtDue=mtprev;
+
+  prev=r.balance;
+ });
 }
 
 function preview(){
-let name=el("customer").value.trim();
-let list=customerRecords(name);
-let prev=list.reduce((v,r)=>v+r.balance,0);
-if(editing){
-let old=records.find(r=>r.id===editing);
-if(old)prev-=old.balance;
-}
-let fresh=num("load")*num("rate");
-el("newamount").textContent=fmt(fresh);
-el("previous").textContent=fmt(prev);
-el("total").textContent=fmt(prev+fresh);
-el("balance").textContent=fmt(prev+fresh-num("received"));
+ const name=el("customer").value.trim();
+ const date=el("date").value||today();
+ const candidateId=editing||Number.MAX_SAFE_INTEGER;
+
+ const previousRecords=records.filter(r=>
+  r.customer===name &&
+  r.id!==editing &&
+  (r.date<date || (r.date===date && r.id<candidateId))
+ );
+
+ previousRecords.sort((a,b)=>
+  a.date.localeCompare(b.date)||a.id-b.id
+ );
+
+ let prev=0;
+ previousRecords.forEach(r=>{
+  prev=Number(r.total||0)-Number(r.received||0);
+ });
+
+ const fresh=num("load")*num("rate");
+ const total=prev+fresh;
+ const balance=total-num("received");
+
+ el("newamount").textContent=fmt(fresh);
+ el("previous").textContent=fmt(prev);
+ el("total").textContent=fmt(total);
+ el("balance").textContent=fmt(balance);
 }
 
-["customer","load","rate","received"].forEach(id=>{
-el(id).addEventListener("input",preview);
+["customer","date","load","rate","received"].forEach(id=>{
+ el(id).addEventListener("input",preview);
 });
 
 function saveEntry(){
-let customer=el("customer").value.trim();
-if(!customer){alert("کسٹمر کا نام لکھیں");return}
-let load=num("load"),rate=num("rate");
-if(load<=0||rate<=0){alert("لوڈ اور ریٹ درج کریں");return}
-let entry={
-id:editing||Date.now(),
-customer,date:el("date").value||new Date().toISOString().slice(0,10),
-load,rate,newamount:load*rate,
-received:num("received"),
-mtload:num("mtload"),
-mtreceived:num("mtreceived")
-};
-if(editing){
-let index=records.findIndex(r=>r.id===editing);
-if(index>=0)records[index]=entry;
-}else records.push(entry);
+ const customer=el("customer").value.trim();
 
-recalculate(customer);
-save();
-el("search").value=customer;
-clearForm();
-showRecords();
-alert("حساب محفوظ ہوگیا");
+ if(!customer){
+  alert("کسٹمر کا نام لکھیں");
+  return;
+ }
+
+ const load=num("load");
+ const rate=num("rate");
+ const received=num("received");
+ const mtload=num("mtload");
+ const mtreceived=num("mtreceived");
+
+ if(load<=0||rate<=0){
+  alert("لوڈ اور ریٹ درست درج کریں");
+  return;
+ }
+
+ if(received<0||mtload<0||mtreceived<0){
+  alert("منفی رقم درج نہیں کر سکتے");
+  return;
+ }
+
+ if(mtreceived>0 && mtload===0){
+  alert("MT وصول کرنے کے لیے MT لوڈ بھی درج کریں");
+  return;
+ }
+
+ const old=editing ? records.find(r=>r.id===editing) : null;
+ const oldCustomer=old ? old.customer : null;
+
+ const entry={
+  id:editing||Date.now(),
+  customer:customer,
+  date:el("date").value||today(),
+  load:load,
+  rate:rate,
+  newamount:load*rate,
+  received:received,
+  mtload:mtload,
+  mtreceived:mtreceived
+ };
+
+ if(editing){
+  const index=records.findIndex(r=>r.id===editing);
+  if(index<0){
+   alert("ریکارڈ نہیں ملا");
+   return;
+  }
+  records[index]=entry;
+ }else{
+  records.push(entry);
+ }
+
+ if(oldCustomer && oldCustomer!==customer){
+  recalculate(oldCustomer);
+ }
+
+ recalculate(customer);
+ save();
+
+ el("search").value=customer;
+ clearForm();
+ showRecords();
+
+ alert("حساب کامیابی سے محفوظ ہوگیا");
 }
 
 function clearForm(){
-editing=null;
-["customer","load","rate"].forEach(id=>el(id).value="");
-el("received").value=0;
-el("mtload").value=0;
-el("mtreceived").value=0;
-el("date").value=new Date().toISOString().slice(0,10);
-el("editnote").textContent="";
-preview();
+ editing=null;
+
+ ["customer","load","rate"].forEach(id=>{
+  el(id).value="";
+ });
+
+ el("received").value=0;
+ el("mtload").value=0;
+ el("mtreceived").value=0;
+ el("date").value=today();
+ el("editnote").textContent="";
+
+ preview();
 }
 
 function editEntry(id){
-let r=records.find(x=>x.id===id);
-if(!r)return;
-editing=id;
-el("customer").value=r.customer;
-el("date").value=r.date;
-el("load").value=r.load;
-el("rate").value=r.rate;
-el("received").value=r.received;
-el("mtload").value=r.mtload;
-el("mtreceived").value=r.mtreceived;
-el("editnote").textContent="آپ ریکارڈ میں ترمیم کر رہے ہیں";
-preview();
-window.scrollTo({top:0,behavior:"smooth"});
+ const r=records.find(x=>x.id===id);
+ if(!r)return;
+
+ editing=id;
+
+ el("customer").value=r.customer;
+ el("date").value=r.date;
+ el("load").value=r.load;
+ el("rate").value=r.rate;
+ el("received").value=r.received;
+ el("mtload").value=r.mtload||0;
+ el("mtreceived").value=r.mtreceived||0;
+
+ el("editnote").textContent="آپ ریکارڈ میں ترمیم کر رہے ہیں";
+
+ preview();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function deleteEntry(id){
-if(!confirm("کیا یہ ریکارڈ حذف کرنا ہے؟"))return;
-let r=records.find(x=>x.id===id);
-if(!r)return;
-records=records.filter(x=>x.id!==id);
-recalculate(r.customer);
-save();
-showRecords();
-preview();
+ if(!confirm("کیا آپ واقعی یہ ریکارڈ حذف کرنا چاہتے ہیں؟"))return;
+
+ const r=records.find(x=>x.id===id);
+ if(!r)return;
+
+ records=records.filter(x=>x.id!==id);
+
+ recalculate(r.customer);
+ save();
+ showRecords();
+ preview();
 }
 
 function showRecords(){
-let search=el("search").value.trim().toLowerCase();
-let list=records.filter(r=>!search||r.customer.toLowerCase().includes(search))
-.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
-el("moneyrows").innerHTML="";
-el("mtrows").innerHTML="";
-let mtload=0,mtgot=0,mtdue=0;
-list.forEach(r=>{
-let tr=document.createElement("tr");
-[r.date,r.load,fmt(r.rate),fmt(r.newamount),fmt(r.previous),fmt(r.total),fmt(r.received),fmt(r.balance)].forEach(v=>{
-let td=document.createElement("td");td.textContent=v;tr.appendChild(td);
-});
-let action=document.createElement("td");
-let edit=document.createElement("button");
-edit.className="smallbtn";edit.textContent="ترمیم";
-edit.onclick=()=>editEntry(r.id);
-let del=document.createElement("button");
-del.className="smallbtn danger";del.textContent="حذف";
-del.onclick=()=>deleteEntry(r.id);
-action.append(edit,del);tr.appendChild(action);
-el("moneyrows").appendChild(tr);
+ const search=el("search").value.trim().toLowerCase();
 
-let mr=document.createElement("tr");
-[r.date,fmt(r.mtload),fmt(r.mtreceived),fmt(r.mtDue)].forEach(v=>{
-let td=document.createElement("td");td.textContent=v;mr.appendChild(td);
-});
-el("mtrows").appendChild(mr);
-mtload+=r.mtload;mtgot+=r.mtreceived;mtdue+=r.mtload-r.mtreceived;
-});
-el("mtTotal").textContent=fmt(mtload);
-el("mtGot").textContent=fmt(mtgot);
-el("mtDue").textContent=fmt(mtdue);
+ const list=records.filter(r=>
+  !search || r.customer.toLowerCase().includes(search)
+ ).sort((a,b)=>
+  b.date.localeCompare(a.date)||b.id-a.id
+ );
+
+ el("moneyrows").innerHTML="";
+ el("mtrows").innerHTML="";
+
+ let mtload=0,mtgot=0,mtdue=0;
+
+ if(list.length===0){
+  el("moneyrows").innerHTML=
+   '<tr><td colspan="9" class="empty">کوئی ریکارڈ موجود نہیں</td></tr>';
+  el("mtrows").innerHTML=
+   '<tr><td colspan="4" class="empty">کوئی ریکارڈ موجود نہیں</td></tr>';
+ }
+
+ list.forEach(r=>{
+  const tr=document.createElement("tr");
+
+  [
+   r.date,r.load,fmt(r.rate),fmt(r.newamount),
+   fmt(r.previous),fmt(r.total),fmt(r.received),fmt(r.balance)
+  ].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   tr.appendChild(td);
+  });
+
+  const action=document.createElement("td");
+
+  const edit=document.createElement("button");
+  edit.className="smallbtn";
+  edit.textContent="ترمیم";
+  edit.onclick=()=>editEntry(r.id);
+
+  const del=document.createElement("button");
+  del.className="smallbtn danger";
+  del.textContent="حذف";
+  del.onclick=()=>deleteEntry(r.id);
+
+  action.append(edit,del);
+  tr.appendChild(action);
+  el("moneyrows").appendChild(tr);
+
+  const mr=document.createElement("tr");
+
+  [
+   r.date,fmt(r.mtload),fmt(r.mtreceived),fmt(r.mtDue)
+  ].forEach(v=>{
+   const td=document.createElement("td");
+   td.textContent=v;
+   mr.appendChild(td);
+  });
+
+  el("mtrows").appendChild(mr);
+
+  mtload+=Number(r.mtload||0);
+  mtgot+=Number(r.mtreceived||0);
+  mtdue+=Number(r.mtload||0)-Number(r.mtreceived||0);
+ });
+
+ el("mtTotal").textContent=fmt(mtload);
+ el("mtGot").textContent=fmt(mtgot);
+ el("mtDue").textContent=fmt(mtdue);
 }
 
 function showTab(tab){
-el("moneyview").classList.toggle("hidden",tab!=="money");
-el("mtview").classList.toggle("hidden",tab!=="mt");
-el("moneytab").classList.toggle("active",tab==="money");
-el("mttab").classList.toggle("active",tab==="mt");
+ el("moneyview").classList.toggle("hidden",tab!=="money");
+ el("mtview").classList.toggle("hidden",tab!=="mt");
+ el("moneytab").classList.toggle("active",tab==="money");
+ el("mttab").classList.toggle("active",tab==="mt");
 }
 
-el("date").value=new Date().toISOString().slice(0,10);
+el("date").value=today();
+
 showRecords();
 preview();
 </script>
